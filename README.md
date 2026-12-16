@@ -30,7 +30,8 @@ docs/                 wireframe et schéma d'architecture
      .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
      ```
    - Tests : `.\mvnw.cmd test "-Dspring.profiles.active=local"`
-   - Vérification : http://localhost:8080/api/hello et Swagger sur http://localhost:8080/swagger-ui.html
+     - Vérification : http://localhost:8080/api/hello, http://localhost:8080/api/books (2 livres en JSON)
+     et Swagger sur http://localhost:8080/swagger-ui.html
 
 3. **Frontend** :
    ```
