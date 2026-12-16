@@ -19,12 +19,19 @@ docs/                 wireframe et schéma d'architecture
 
 ## Lancer le projet (Windows)
 1. **Base** : créer la base `bibliolab` dans pgAdmin, puis exécuter `database/01-create-and-seed.sql`.
+
 2. **Backend** :
-   ```
-   cd backend
-   mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
-   ```
-   Vérification : http://localhost:8080/api/books
+   - Copier `backend/src/main/resources/application-local.properties.example`
+     en `application-local.properties` (même dossier) et renseigner le mot de passe PostgreSQL.
+     Ce fichier est ignoré par Git : ne jamais le committer.
+   - Lancer :
+     ```
+     cd backend
+     .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
+     ```
+   - Tests : `.\mvnw.cmd test "-Dspring.profiles.active=local"`
+   - Vérification : http://localhost:8080/api/hello et Swagger sur http://localhost:8080/swagger-ui.html
+
 3. **Frontend** :
    ```
    cd bibliolab-frontend
